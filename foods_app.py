@@ -93,8 +93,9 @@ def init_db(conn, providers, receivers, food_listings, claims):
         conn.commit()
 
 
-def run_query(conn, sql):
-    return pd.read_sql_query(sql, conn)
+def run_query(conn, sql, params=None):
+    """Run a read query, optionally binding values instead of interpolating them."""
+    return pd.read_sql_query(sql, conn, params=params)
 
 
 # ── Load data & init DB ───────────────────────────────────────────────────────
@@ -461,10 +462,15 @@ elif page == "✏️ CRUD Operations":
         search_city = col1.text_input("Filter by City (leave blank for all)")
         search_food = col2.text_input("Filter by Food Name (leave blank for all)")
         sql = "SELECT * FROM food_listings WHERE 1=1"
-        if search_city: sql += f" AND Location LIKE '%{search_city}%'"
-        if search_food: sql += f" AND Food_Name LIKE '%{search_food}%'"
+        params = []
+        if search_city:
+            sql += " AND Location LIKE ?"
+            params.append(f"%{search_city}%")
+        if search_food:
+            sql += " AND Food_Name LIKE ?"
+            params.append(f"%{search_food}%")
         sql += " LIMIT 50"
-        df = run_query(conn, sql)
+        df = run_query(conn, sql, params=params)
         st.info(f"Showing {len(df)} records")
         st.dataframe(df, use_container_width=True)
 
