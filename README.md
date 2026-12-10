@@ -1,12 +1,11 @@
-# 🍽️ Local Food Wastage Management System
+# Local Food Wastage Management System
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python)](https://www.python.org/)
-[![SQL](https://img.shields.io/badge/SQL-SQLite-orange?logo=sqlite)](https://www.sqlite.org/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-App-red?logo=streamlit)](https://streamlit.io/)
+[![SQLite](https://img.shields.io/badge/Database-SQLite-blue?logo=sqlite)](https://www.sqlite.org/)
+[![Streamlit](https://img.shields.io/badge/UI-Streamlit-red?logo=streamlit)](https://streamlit.io/)
 [![License](https://img.shields.io/badge/License-GPL--3.0-green)](LICENSE)
-[![Status](https://img.shields.io/badge/Status-Completed-brightgreen)](https://github.com/pardeep0011/food-waste-Management)
 
-**A full-stack data analytics project connecting surplus food providers to receivers in need, powered by Python, SQLite, and Streamlit.**
+A Python and Streamlit application for managing surplus-food listings and donation claims. It uses SQLite for local data storage and includes data exploration, filtering, CRUD workflows, and SQL-based insights.
 
 ---
 
