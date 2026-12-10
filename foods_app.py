@@ -6,8 +6,12 @@ Tech Stack: Python · SQLite · Streamlit
 import streamlit as st
 import pandas as pd
 import sqlite3
+from pathlib import Path
 import matplotlib.pyplot as plt
 import seaborn as sns
+
+BASE_DIR = Path(__file__).resolve().parent
+DATABASE_PATH = BASE_DIR / "food_wastage.db"
 
 # ── Page config ───────────────────────────────────────────────────────────────
 st.set_page_config(
@@ -47,16 +51,16 @@ st.markdown("""
 # ── Database helpers ──────────────────────────────────────────────────────────
 @st.cache_resource
 def get_connection():
-    conn = sqlite3.connect("food_wastage.db", check_same_thread=False)
+    conn = sqlite3.connect(DATABASE_PATH, check_same_thread=False)
     return conn
 
 
 @st.cache_data
 def load_data():
-    providers     = pd.read_csv("providers_data.csv")
-    receivers     = pd.read_csv("receivers_data.csv")
-    food_listings = pd.read_csv("food_listings_data.csv")
-    claims        = pd.read_csv("claims_data.csv")
+    providers     = pd.read_csv(BASE_DIR / "providers_data.csv")
+    receivers     = pd.read_csv(BASE_DIR / "receivers_data.csv")
+    food_listings = pd.read_csv(BASE_DIR / "food_listings_data.csv")
+    claims        = pd.read_csv(BASE_DIR / "claims_data.csv")
     claims["Timestamp"] = pd.to_datetime(claims["Timestamp"])
     return providers, receivers, food_listings, claims
 
